@@ -69,7 +69,7 @@ Write-Host "Θα αφαιρεθούν $($toRemove.Count) εφαρμογές:" -F
 $toRemove | ForEach-Object { Write-Host "  $_" }
 Write-Host ""
 $answer = Read-Host "Συνέχεια; (ν/ο)"
-if ($answer -notmatch "^(ν|n|y|Ν|Y|N)") { Write-Host "Ακυρώθηκε."; Finish 0 }
+if ($answer -notmatch "^(ν|y)") { Write-Host "Ακυρώθηκε."; Finish 0 }
 
 $removed = @()
 foreach ($p in $toRemove) {
