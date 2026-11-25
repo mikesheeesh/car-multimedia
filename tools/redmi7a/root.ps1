@@ -47,6 +47,20 @@ Write-Host ""
 # 2. Κινητό σε fastboot
 $devices = FB @("devices")
 if ($devices -notmatch "fastboot") {
+    # Αν το κινητό είναι ανοιχτό με USB debugging, το στέλνουμε μόνοι μας σε fastboot.
+    $adb = Join-Path $here "platform-tools\adb.exe"
+    $adbDevices = ((& $adb devices 2>&1) | ForEach-Object { "$_" }) -join "`n"
+    if ($adbDevices -match "`tdevice") {
+        Write-Host "Το κινητό είναι ανοιχτό· το στέλνω σε Fastboot..." -ForegroundColor Cyan
+        & $adb reboot bootloader 2>&1 | Out-Null
+        for ($i = 0; $i -lt 30; $i++) {
+            Start-Sleep -Seconds 2
+            $devices = FB @("devices")
+            if ($devices -match "fastboot") { break }
+        }
+    }
+}
+if ($devices -notmatch "fastboot") {
     Write-Host "Δεν βρέθηκε κινητό σε λειτουργία Fastboot." -ForegroundColor Yellow
     Write-Host " - Σβήσε το κινητό και κράτα Χαμήλωμα έντασης + Power μέχρι να δεις «FASTBOOT»"
     Write-Host " - Σύνδεσέ το με το καλό καλώδιο και τρέξε ξανά"
