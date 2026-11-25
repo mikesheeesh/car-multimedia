@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="Dashcam" app:iconSpaceReserved="false">
+        <ListPreference
+            app:key="dc_quality"
+            app:title="Ποιότητα βίντεο"
+            app:defaultValue="720"
+            app:entries="@array/quality_entries"
+            app:entryValues="@array/quality_values"
+            app:iconSpaceReserved="false"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            app:key="dc_segment"
+            app:title="Διάρκεια κάθε αρχείου"
+            app:defaultValue="3"
+            app:entries="@array/segment_entries"
+            app:entryValues="@array/segment_values"
+            app:iconSpaceReserved="false"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            app:key="dc_max_gb"
+            app:title="Μέγιστος χώρος εγγραφών"
+            app:defaultValue="4"
+            app:entries="@array/storage_entries"
+            app:entryValues="@array/storage_values"
+            app:iconSpaceReserved="false"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            app:key="dc_sdcard"
+            app:title="Αποθήκευση στην κάρτα SD"
+            app:summary="Αν υπάρχει κάρτα SD, οι εγγραφές πάνε εκεί"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="dc_audio"
+            app:title="Εγγραφή ήχου"
+            app:summary="Καταγράφει και ήχο από το μικρόφωνο"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="dc_overlay"
+            app:title="Ημερομηνία, ώρα και ταχύτητα στο βίντεο"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <ListPreference
+            app:key="dc_gsensor"
+            app:title="Κλείδωμα σε χτύπημα (G-sensor)"
+            app:defaultValue="2.5"
+            app:entries="@array/gsensor_entries"
+            app:entryValues="@array/gsensor_values"
+            app:iconSpaceReserved="false"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Αυτόματη λειτουργία" app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            app:key="auto_enabled"
+            app:title="Ενεργή αυτόματη λειτουργία"
+            app:summary="Παρακολουθεί πότε συνδέεται και αποσυνδέεται το ρεύμα"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="auto_dashcam"
+            app:dependency="auto_enabled"
+            app:title="Dashcam με το ρεύμα"
+            app:summary="Ξεκινά με τη φόρτιση και σταματά όταν κοπεί το ρεύμα"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="auto_open_home"
+            app:dependency="auto_enabled"
+            app:title="Άνοιγμα αρχικής οθόνης με το ρεύμα"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <ListPreference
+            app:key="auto_stop_delay"
+            app:dependency="auto_enabled"
+            app:title="Καθυστέρηση διακοπής"
+            app:summary="%s μετά την αποσύνδεση (για τη μίζα)"
+            app:defaultValue="15"
+            app:entries="@array/delay_entries"
+            app:entryValues="@array/delay_values"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="keep_screen_on"
+            app:title="Οθόνη αναμμένη όσο φορτίζει"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Πλοήγηση" app:iconSpaceReserved="false">
+        <ListPreference
+            app:key="nav_app"
+            app:title="Εφαρμογή πλοήγησης"
+            app:defaultValue="auto"
+            app:entries="@array/nav_entries"
+            app:entryValues="@array/nav_values"
+            app:iconSpaceReserved="false"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Άδειες και σύστημα" app:iconSpaceReserved="false">
+        <Preference
+            app:key="perm_overlay"
+            app:title="Εμφάνιση πάνω από άλλες εφαρμογές"
+            app:iconSpaceReserved="false" />
+        <Preference
+            app:key="perm_battery"
+            app:title="Εξαίρεση από βελτιστοποίηση μπαταρίας"
+            app:iconSpaceReserved="false" />
+        <Preference
+            app:key="miui_autostart"
+            app:title="Αυτόματη εκκίνηση (MIUI)"
+            app:summary="Άνοιξε και ενεργοποίησε το Car Multimedia"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Root" app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            app:key="use_root"
+            app:title="Χρήση root"
+            app:summary="Ανάβει και σβήνει την οθόνη μαζί με το ρεύμα του αυτοκινήτου"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+        <Preference
+            app:key="root_test"
+            app:title="Έλεγχος root"
+            app:iconSpaceReserved="false" />
+        <Preference
+            app:key="root_grant"
+            app:title="Δώσε όλες τις άδειες με root"
+            app:summary="Κάμερα, τοποθεσία, αποθήκευση, εμφάνιση πάνω από εφαρμογές, μπαταρία"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Πληροφορίες" app:iconSpaceReserved="false">
+        <Preference
+            app:key="about"
+            app:title="Car Multimedia"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

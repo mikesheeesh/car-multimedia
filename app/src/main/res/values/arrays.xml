@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="quality_entries">
+        <item>720p (λιγότερος χώρος)</item>
+        <item>1080p (καλύτερη ποιότητα)</item>
+    </string-array>
+    <string-array name="quality_values">
+        <item>720</item>
+        <item>1080</item>
+    </string-array>
+
+    <string-array name="segment_entries">
+        <item>1 λεπτό</item>
+        <item>3 λεπτά</item>
+        <item>5 λεπτά</item>
+    </string-array>
+    <string-array name="segment_values">
+        <item>1</item>
+        <item>3</item>
+        <item>5</item>
+    </string-array>
+
+    <string-array name="storage_entries">
+        <item>2 GB</item>
+        <item>4 GB</item>
+        <item>8 GB</item>
+        <item>16 GB</item>
+        <item>32 GB</item>
+    </string-array>
+    <string-array name="storage_values">
+        <item>2</item>
+        <item>4</item>
+        <item>8</item>
+        <item>16</item>
+        <item>32</item>
+    </string-array>
+
+    <string-array name="gsensor_entries">
+        <item>Ανενεργό</item>
+        <item>Υψηλή ευαισθησία (1.5g)</item>
+        <item>Μεσαία (2.5g)</item>
+        <item>Χαμηλή ευαισθησία (3.5g)</item>
+    </string-array>
+    <string-array name="gsensor_values">
+        <item>0</item>
+        <item>1.5</item>
+        <item>2.5</item>
+        <item>3.5</item>
+    </string-array>
+
+    <string-array name="delay_entries">
+        <item>5 δευτερόλεπτα</item>
+        <item>15 δευτερόλεπτα</item>
+        <item>30 δευτερόλεπτα</item>
+        <item>60 δευτερόλεπτα</item>
+    </string-array>
+    <string-array name="delay_values">
+        <item>5</item>
+        <item>15</item>
+        <item>30</item>
+        <item>60</item>
+    </string-array>
+
+    <string-array name="nav_entries">
+        <item>Αυτόματα (ό,τι είναι εγκατεστημένο)</item>
+        <item>Organic Maps</item>
+        <item>Waze</item>
+        <item>Google Maps</item>
+    </string-array>
+    <string-array name="nav_values">
+        <item>auto</item>
+        <item>app.organicmaps</item>
+        <item>com.waze</item>
+        <item>com.google.android.apps.maps</item>
+    </string-array>
+</resources>
