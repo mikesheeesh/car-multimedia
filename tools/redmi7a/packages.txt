@@ -1,0 +1,52 @@
+# Εφαρμογές που αφαιρούνται από το Redmi 7A (MIUI).
+# Ό,τι είναι μετά από # είναι σχόλιο. Για να ΚΡΑΤΗΣΕΙΣ κάτι, βάλε # μπροστά του.
+# Η αφαίρεση είναι αναστρέψιμη με το restore.bat.
+
+# --- Διαφημίσεις και συλλογή δεδομένων του MIUI ---
+com.miui.msa.global              # Διαφημίσεις MIUI (MSA)
+com.miui.analytics               # Analytics της Xiaomi
+com.miui.daemon                  # Συλλογή δεδομένων χρήσης
+com.miui.bugreport               # Αναφορές σφαλμάτων
+com.miui.miservice               # Υπηρεσίες και σχόλια
+com.miui.hybrid                  # Quick apps
+com.miui.hybrid.accessory        # Quick apps (πρόσθετο)
+com.miui.yellowpage              # Κίτρινες σελίδες
+com.miui.android.fashiongallery  # Εναλλαγή ταπετσαριών με διαφημίσεις
+
+# --- Εφαρμογές Xiaomi που δεν χρειάζονται στο αμάξι ---
+com.xiaomi.mipicks               # GetApps (κατάστημα Xiaomi)
+com.mi.globalbrowser             # Mi Browser (έχει διαφημίσεις)
+com.miui.videoplayer             # Mi Video
+com.miui.player                  # Mi Music (έχουμε τον δικό μας player)
+com.xiaomi.glgm                  # Παιχνίδια Xiaomi
+com.xiaomi.midrop                # ShareMe
+com.miui.compass                 # Πυξίδα
+com.miui.notes                   # Σημειώσεις
+com.xiaomi.payment               # Mi Pay
+com.mipay.wallet.in              # Mi Pay (Ινδία)
+
+# --- Facebook προεγκατεστημένα ---
+com.facebook.katana              # Facebook
+com.facebook.appmanager          # Facebook App Manager
+com.facebook.services            # Facebook Services
+com.facebook.system              # Facebook App Installer
+
+# --- Εφαρμογές Google που δεν χρειάζονται ---
+com.google.android.apps.tachyon  # Duo / Meet
+com.google.android.videos        # Play Movies
+com.google.android.music         # Play Music
+com.google.android.apps.photos   # Google Photos
+com.google.android.apps.docs     # Google Drive
+com.google.android.apps.subscriptions.red  # Google One
+com.google.android.apps.podcasts # Podcasts
+com.google.android.apps.magazines  # Google News
+com.google.android.apps.wellbeing  # Ψηφιακή ευεξία
+com.google.ar.lens               # Lens
+
+# ΔΕΝ αφαιρούνται (χρειάζονται):
+# com.miui.securitycenter   -> ρυθμίσεις αυτόματης εκκίνησης
+# com.miui.powerkeeper      -> διαχείριση μπαταρίας (αν σβηστεί, χαλάει η φωτεινότητα/μπαταρία)
+# com.android.chrome        -> browser για να κατεβάζεις το APK
+# com.mi.android.globalFileexplorer -> διαχείριση αρχείων
+# com.miui.fm               -> ραδιόφωνο FM (χρήσιμο στο αμάξι)
+# com.google.android.gms / com.android.vending -> Google Play
