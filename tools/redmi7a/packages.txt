@@ -16,7 +16,7 @@ com.miui.android.fashiongallery  # Εναλλαγή ταπετσαριών με 
 # --- Εφαρμογές Xiaomi που δεν χρειάζονται στο αμάξι ---
 com.xiaomi.mipicks               # GetApps (κατάστημα Xiaomi)
 com.mi.globalbrowser             # Mi Browser (έχει διαφημίσεις)
-com.miui.videoplayer             # Mi Video
+# com.miui.videoplayer           # Mi Video: ΚΡΑΤΙΕΤΑΙ, παίζει τα βίντεο της Συλλογής
 com.miui.player                  # Mi Music (έχουμε τον δικό μας player)
 com.xiaomi.glgm                  # Παιχνίδια Xiaomi
 com.xiaomi.midrop                # ShareMe

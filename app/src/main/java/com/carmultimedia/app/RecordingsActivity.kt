@@ -1,8 +1,10 @@
 package com.carmultimedia.app
 
-import android.content.ActivityNotFoundException
+import android.content.ContentValues
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.provider.MediaStore
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
@@ -78,14 +80,10 @@ class RecordingsActivity : AppCompatActivity() {
             toast("Το αρχείο γράφεται αυτή τη στιγμή")
             return
         }
-        val intent = Intent(Intent.ACTION_VIEW)
-            .setDataAndType(uriFor(f), "video/mp4")
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        try {
-            startActivity(intent)
-        } catch (e: ActivityNotFoundException) {
-            toast("Δεν βρέθηκε εφαρμογή για βίντεο")
-        }
+        startActivity(
+            Intent(this, VideoPlayerActivity::class.java)
+                .putExtra(VideoPlayerActivity.EXTRA_PATH, f.absolutePath)
+        )
     }
 
     private fun showOptions(f: File) {
@@ -94,7 +92,12 @@ class RecordingsActivity : AppCompatActivity() {
             return
         }
         val locked = DashcamStorage.isLocked(this, f)
-        val options = arrayOf(if (locked) "Ξεκλείδωμα" else "Κλείδωμα", "Κοινοποίηση", "Διαγραφή")
+        val options = arrayOf(
+            if (locked) "Ξεκλείδωμα" else "Κλείδωμα",
+            "Αποθήκευση στη Συλλογή",
+            "Κοινοποίηση",
+            "Διαγραφή",
+        )
         AlertDialog.Builder(this)
             .setTitle(DashcamStorage.displayName(f))
             .setItems(options) { _, which ->
@@ -104,11 +107,46 @@ class RecordingsActivity : AppCompatActivity() {
                         if (!ok) toast("Αποτυχία")
                         reload()
                     }
-                    1 -> share(f)
-                    2 -> confirmDelete(f)
+                    1 -> saveToGallery(f)
+                    2 -> share(f)
+                    3 -> confirmDelete(f)
                 }
             }
             .show()
+    }
+
+    /** Αντιγράφει την εγγραφή στη Συλλογή (Movies/CarMultimedia), ώστε να μένει και αν σβηστεί η εφαρμογή. */
+    private fun saveToGallery(f: File) {
+        toast("Αποθήκευση στη Συλλογή…")
+        val app = applicationContext
+        Thread {
+            val ok = try {
+                val resolver = app.contentResolver
+                val values = ContentValues().apply {
+                    put(MediaStore.Video.Media.DISPLAY_NAME, f.name)
+                    put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/CarMultimedia")
+                        put(MediaStore.Video.Media.IS_PENDING, 1)
+                    }
+                }
+                val uri = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)
+                    ?: throw IllegalStateException("insert failed")
+                resolver.openOutputStream(uri)?.use { out -> f.inputStream().use { it.copyTo(out) } }
+                    ?: throw IllegalStateException("no output stream")
+                if (Build.VERSION.SDK_INT >= 29) {
+                    values.clear()
+                    values.put(MediaStore.Video.Media.IS_PENDING, 0)
+                    resolver.update(uri, values, null, null)
+                }
+                true
+            } catch (e: Exception) {
+                false
+            }
+            runOnUiThread {
+                app.toast(if (ok) "Αποθηκεύτηκε στη Συλλογή (Movies/CarMultimedia)" else "Αποτυχία αποθήκευσης")
+            }
+        }.start()
     }
 
     private fun share(f: File) {
