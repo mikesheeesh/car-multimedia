@@ -94,7 +94,9 @@ if ($answer -notmatch "^(ν|y)") { Write-Host "Ακυρώθηκε."; Finish 0 }
 # 4. Φόρτωμα
 $out = FB @("flash", "boot", $img)
 Write-Host $out
-if ($out -notmatch "OKAY" -or $out -match "FAILED") {
+# Το νέο fastboot δοκιμάζει το partition «super» που το Redmi 7A δεν έχει και τυπώνει
+# ένα ακίνδυνο FAILED. Κρίνουμε μόνο από τη γραμμή εγγραφής του boot.
+if ($out -notmatch "Writing 'boot'\s+OKAY") {
     Write-Host "Το φόρτωμα απέτυχε. Το κινητό δεν άλλαξε· στείλε φωτογραφία του μηνύματος." -ForegroundColor Red
     Finish 1
 }
