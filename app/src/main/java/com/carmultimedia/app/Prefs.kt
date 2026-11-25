@@ -27,6 +27,7 @@ object Prefs {
     // Λοιπά
     fun navApp(c: Context) = str(c, "nav_app", "auto")
     fun useRoot(c: Context) = sp(c).getBoolean("use_root", false)
+    fun powerOffOnUnplug(c: Context) = sp(c).getBoolean("power_off", true)
 
     // Εσωτερική κατάσταση: αν η εφαρμογή κλείσει από το σύστημα, συνεχίζει την εγγραφή.
     fun wasRecording(c: Context) = sp(c).getBoolean("state_was_recording", false)

@@ -123,6 +123,13 @@
             app:summary="Ανάβει και σβήνει την οθόνη μαζί με το ρεύμα του αυτοκινήτου"
             app:defaultValue="false"
             app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="power_off"
+            app:dependency="use_root"
+            app:title="Πλήρης απενεργοποίηση όταν κοπεί το ρεύμα"
+            app:summary="Αποθηκεύει την εγγραφή και σβήνει το κινητό. Για αυτόματο άναμμα με το ρεύμα τρέξε το boot-on-charge.bat"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
         <Preference
             app:key="root_test"
             app:title="Έλεγχος root"

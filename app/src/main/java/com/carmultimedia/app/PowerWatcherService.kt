@@ -45,6 +45,14 @@ class PowerWatcherService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private var poweredSession = false
     private val powerLost = Runnable { onPowerLost() }
+    private val shutdown = Runnable {
+        if (!poweredSession && !Power.isCharging(this)) {
+            RootShell.runAsync("svc power shutdown || reboot -p")
+        }
+    }
+    private val screenOff = Runnable {
+        if (!poweredSession) RootShell.runAsync("input keyevent 223")
+    }
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -93,6 +101,8 @@ class PowerWatcherService : Service() {
 
     private fun onPowerConnected() {
         handler.removeCallbacks(powerLost)
+        handler.removeCallbacks(shutdown)
+        handler.removeCallbacks(screenOff)
         if (poweredSession) return
         poweredSession = true
         if (Prefs.useRoot(this)) RootShell.runAsync("input keyevent 224")
@@ -107,7 +117,13 @@ class PowerWatcherService : Service() {
         if (Prefs.autoDashcam(this)) DashcamService.instance?.requestStop()
         PlaybackService.pauseAll()
         if (Prefs.useRoot(this)) {
-            handler.postDelayed({ if (!poweredSession) RootShell.runAsync("input keyevent 223") }, 4000)
+            if (Prefs.powerOffOnUnplug(this)) {
+                // Χρόνος για να ολοκληρωθεί και να αποθηκευτεί το τελευταίο αρχείο του dashcam.
+                toast("Το κινητό θα απενεργοποιηθεί σε 10 δευτερόλεπτα")
+                handler.postDelayed(shutdown, 10_000)
+            } else {
+                handler.postDelayed(screenOff, 4000)
+            }
         }
     }
 
