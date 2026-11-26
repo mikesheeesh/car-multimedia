@@ -7,7 +7,7 @@
 Αποφάσεις χρήστη (2026-11-26): self mode, άνοιγμα Android Auto με το ρεύμα, dashcam από πίσω, ένδειξη REC από πάνω.
 Ο τρόπος με τα παράθυρα (freeform) σταμάτησε (δες history).
 
-**Κατάσταση:** Βήμα 1β σε εξέλιξη. Το Android Auto 16.3 εγκαταστάθηκε, αλλά το self mode δεν ανοίγει. Γίνεται διάγνωση με logcat. Αν αποτύχει: custom ROM Android 11+ (επιλογή 2). Αντίγραφο: branch `backup/before-android-auto`, APK 1.0.4.
+**Κατάσταση:** ΣΕ ΠΑΥΣΗ (2026-11-26, κατά αίτημα του χρήστη). Συνέχεια από: Open Headunit → Wireless Mode «Headunit Server» → κουμπί Wi-Fi ή χειροκίνητα `127.0.0.1:5277` (ο server ακούει και η θύρα είναι ανοιχτή). Εναλλακτικά: custom ROM Android 11+. Αντίγραφο: branch `backup/before-android-auto`, APK 1.0.4.
 
 ### Βήμα 1: χειροκίνητη δοκιμή στο κινητό, χωρίς κώδικα
 
