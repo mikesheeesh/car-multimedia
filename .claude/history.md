@@ -26,3 +26,10 @@
 - Ο χρήστης διευκρίνισε ότι θέλει αποτέλεσμα σαν το Headunit Reloaded (διάταξη Android Auto), σε self mode.
 - Ο τρόπος με τα παράθυρα (freeform) σταμάτησε. Ευρήματα για μελλοντική χρήση: το MIUI 12.5 δέχεται ένα παράθυρο freeform. Με δεύτερο παράθυρο χάθηκε το πρώτο. Η μπάρα είναι μόνο λαβή. Τα scripts `test-freeform.bat` και `undo-freeform.bat` μένουν στο `tools/redmi7a`.
 - Γράφτηκε νέο πλάνο στο `.claude/todo.md`: χειροκίνητη δοκιμή self mode, μετά εντοπισμός τρόπου αυτόματης εκκίνησης, και μετά υλοποίηση.
+
+## 2026-11-26: αντίγραφο πριν από το Android Auto
+
+- Κατά αίτημα του χρήστη κρατήθηκε αντίγραφο της τωρινής εφαρμογής:
+  - tag `backup-before-android-auto` και branch `backup/before-android-auto` (commit με τα αρχεία πλάνου, κώδικας ίδιος με το build-4),
+  - το αντίστοιχο APK είναι το `CarMultimedia-1.0.4.apk` στο release `build-4`.
+- Εγκρίθηκε το Βήμα 1 (χειροκίνητη δοκιμή self mode).
