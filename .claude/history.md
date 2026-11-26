@@ -30,6 +30,6 @@
 ## 2026-11-26: αντίγραφο πριν από το Android Auto
 
 - Κατά αίτημα του χρήστη κρατήθηκε αντίγραφο της τωρινής εφαρμογής:
-  - tag `backup-before-android-auto` και branch `backup/before-android-auto` (commit με τα αρχεία πλάνου, κώδικας ίδιος με το build-4),
+  - branch `backup/before-android-auto` (κώδικας ίδιος με το build-4). Tag δεν μπήκε, γιατί το περιβάλλον δεν επιτρέπει push tags.
   - το αντίστοιχο APK είναι το `CarMultimedia-1.0.4.apk` στο release `build-4`.
 - Εγκρίθηκε το Βήμα 1 (χειροκίνητη δοκιμή self mode).
