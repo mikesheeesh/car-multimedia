@@ -26,17 +26,19 @@
 | Β. Εικονική οθόνη | Η εφαρμογή τρέχει σε virtual display που προβάλλεται μέσα στη δική μας, με προώθηση αγγιγμάτων | Εναλλακτική αν αποτύχει το Α. Μεγαλύτερη δουλειά |
 | Γ. Δικός μας χάρτης και χειριστήρια | Χωρίς τις κανονικές εφαρμογές | Η πλοήγηση με οδηγίες είναι πολύ δύσκολη |
 
-**Κατάσταση:** περιμένει έγκριση για το βήμα 1. Θα γίνει από τον υπολογιστή του σπιτιού.
+**Κατάσταση:** εγκρίθηκε ο τρόπος Α και το Βήμα 1 (2026-11-26). Γράφτηκαν τα `tools/redmi7a/test-freeform.bat` και `undo-freeform.bat`.
+Επόμενο: ο χρήστης τα τρέχει από τον υπολογιστή του σπιτιού και στέλνει το `freeform-log.txt` και τα `freeform-*.png`.
 
 ### Βήμα 1: δοκιμή στο κινητό, χωρίς κώδικα
 
 Προετοιμασία:
 - [ ] Κινητό με USB, με ενεργό τον «Εντοπισμό σφαλμάτων USB»
-- [ ] Αν το Magisk ρωτήσει για «Shell»: «Παραχώρηση»
 - [ ] Google Maps και Spotify εγκατεστημένα και συνδεδεμένα
 - [ ] Αν λείπει το `tools/redmi7a/platform-tools/adb.exe`, κατέβασμα από το URL που έχει το `debloat.ps1` (δεν χρειάζεται να ξανατρέξει το debloat). Ο φάκελος δεν είναι στο `.gitignore`, δεν γίνεται commit.
 
-Εντολές (δεν έχουν δοκιμαστεί σε αυτή τη συσκευή):
+Οι παρακάτω εντολές γίνονται αυτόματα από το `test-freeform.bat` (δεν έχουν δοκιμαστεί σε αυτή τη συσκευή).
+Επιπλέον, το script γυρίζει την οθόνη σε οριζόντια θέση (`accelerometer_rotation`, `user_rotation`) και κρατά και αυτές τις αρχικές τιμές.
+Αναίρεση: `undo-freeform.bat`.
 - [ ] Ανάγνωση: `adb shell getprop ro.miui.ui.version.name`, `adb shell getprop ro.build.version.release`, `adb shell wm density`, `adb shell pm list packages` (`com.google.android.apps.maps`, `com.spotify.music`)
 - [ ] Καταγραφή αρχικών τιμών: `adb shell settings get global enable_freeform_support`, `adb shell settings get global force_resizable_activities`
 - [ ] `adb shell settings put global enable_freeform_support 1`

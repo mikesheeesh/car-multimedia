@@ -34,5 +34,5 @@
 ## Το project
 
 - Εφαρμογή Android (Kotlin, minSdk 28) που κάνει ένα παλιό κινητό οθόνη πολυμέσων και dashcam. Δες το `README.md`.
-- Συσκευή: Redmi 7A (οθόνη 5,45"), Android 10, με root (Magisk). Η έκδοση MIUI δεν είναι ακόμα γνωστή.
+- Συσκευή: Redmi 7A (οθόνη 5,45"), Android 10, MIUI Global 12.5.3.0 (QCMEUXM), με root (Magisk).
 - Build: `./gradlew assembleRelease`. Κάθε push στο `main` βγάζει release, εκτός αν αλλάζουν μόνο `tools/**` ή `*.md`.
