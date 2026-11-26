@@ -27,37 +27,42 @@
 | Γ. Δικός μας χάρτης και χειριστήρια | Χωρίς τις κανονικές εφαρμογές | Η πλοήγηση με οδηγίες είναι πολύ δύσκολη |
 
 **Κατάσταση:** εγκρίθηκε ο τρόπος Α και το Βήμα 1 (2026-11-26). Γράφτηκαν τα `tools/redmi7a/test-freeform.bat` και `undo-freeform.bat`.
-Επόμενο: ο χρήστης τα τρέχει από τον υπολογιστή του σπιτιού και στέλνει το `freeform-log.txt` και τα `freeform-*.png`.
+Το Βήμα 1 έτρεξε (2026-11-26). Επόμενο: απαντήσεις χειροκίνητης δοκιμής και απόφαση για το «ένα παράθυρο τη φορά» (δες Βήμα 2).
 
 ### Βήμα 1: δοκιμή στο κινητό, χωρίς κώδικα
 
 Προετοιμασία:
-- [ ] Κινητό με USB, με ενεργό τον «Εντοπισμό σφαλμάτων USB»
-- [ ] Google Maps και Spotify εγκατεστημένα και συνδεδεμένα
-- [ ] Αν λείπει το `tools/redmi7a/platform-tools/adb.exe`, κατέβασμα από το URL που έχει το `debloat.ps1` (δεν χρειάζεται να ξανατρέξει το debloat). Ο φάκελος δεν είναι στο `.gitignore`, δεν γίνεται commit.
+- [x] Κινητό με USB, με ενεργό τον «Εντοπισμό σφαλμάτων USB»
+- [x] Google Maps και Spotify εγκατεστημένα και συνδεδεμένα
+- [x] Αν λείπει το `tools/redmi7a/platform-tools/adb.exe`, κατέβασμα από το URL που έχει το `debloat.ps1` (δεν χρειάζεται να ξανατρέξει το debloat). Ο φάκελος δεν είναι στο `.gitignore`, δεν γίνεται commit.
 
-Οι παρακάτω εντολές γίνονται αυτόματα από το `test-freeform.bat` (δεν έχουν δοκιμαστεί σε αυτή τη συσκευή).
+Οι παρακάτω εντολές γίνονται αυτόματα από το `test-freeform.bat` (έτρεξαν στις 2026-11-26, δες το history).
 Επιπλέον, το script γυρίζει την οθόνη σε οριζόντια θέση (`accelerometer_rotation`, `user_rotation`) και κρατά και αυτές τις αρχικές τιμές.
 Αναίρεση: `undo-freeform.bat`.
-- [ ] Ανάγνωση: `adb shell getprop ro.miui.ui.version.name`, `adb shell getprop ro.build.version.release`, `adb shell wm density`, `adb shell pm list packages` (`com.google.android.apps.maps`, `com.spotify.music`)
-- [ ] Καταγραφή αρχικών τιμών: `adb shell settings get global enable_freeform_support`, `adb shell settings get global force_resizable_activities`
-- [ ] `adb shell settings put global enable_freeform_support 1`
-- [ ] `adb shell settings put global force_resizable_activities 1`
-- [ ] `adb reboot`
-- [ ] Εύρεση activity: `adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER <package>`
-- [ ] Άνοιγμα σε παράθυρο: `adb shell am start --windowingMode 5 -n <package/activity>`
-- [ ] Τοποθέτηση: `adb shell am stack list` για το taskId, μετά `adb shell am task resize <taskId> <αριστερά> <πάνω> <δεξιά> <κάτω>`
-- [ ] Screenshot: `adb shell screencap -p /sdcard/shot.png` και `adb pull /sdcard/shot.png`
+- [x] Ανάγνωση: `adb shell getprop ro.miui.ui.version.name`, `adb shell getprop ro.build.version.release`, `adb shell wm density`, `adb shell pm list packages` (`com.google.android.apps.maps`, `com.spotify.music`)
+- [x] Καταγραφή αρχικών τιμών: `adb shell settings get global enable_freeform_support`, `adb shell settings get global force_resizable_activities`
+- [x] `adb shell settings put global enable_freeform_support 1`
+- [x] `adb shell settings put global force_resizable_activities 1`
+- [x] `adb reboot`
+- [x] Εύρεση activity: `adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER <package>`
+- [x] Άνοιγμα σε παράθυρο: `adb shell am start --windowingMode 5 -n <package/activity>`
+- [x] Τοποθέτηση: `adb shell am stack list` για το taskId, μετά `adb shell am task resize <taskId> <αριστερά> <πάνω> <δεξιά> <κάτω>`
+- [x] Screenshot: `adb shell screencap -p /sdcard/shot.png` και `adb pull /sdcard/shot.png`
 
 Αναίρεση: επαναφορά των δύο settings στις αρχικές τιμές (ή `settings delete global ...` αν ήταν `null`), `adb shell wm density reset` αν άλλαξε η πυκνότητα, και `adb reboot`.
 
 ### Βήμα 2: έλεγχος ρίσκων
 
-- [ ] Δέχεται το MIUI τα παράθυρα;
-- [ ] Μένουν και οι δύο εφαρμογές ενεργές ταυτόχρονα;
-- [ ] Κρύβει τα παράθυρα ένα άγγιγμα στην αριστερή στήλη; Αν ναι, η στήλη γίνεται overlay (η άδεια `SYSTEM_ALERT_WINDOW` υπάρχει ήδη στο manifest)
-- [ ] Πόσο ενοχλεί η μπάρα τίτλου και ποιο είναι το ελάχιστο πλάτος παραθύρου
-- [ ] Χωράνε και τα δύο ή χρειάζεται μικρότερη πυκνότητα οθόνης;
+- [x] Δέχεται το MIUI τα παράθυρα; **Ναι.** Το Maps άνοιξε σε παράθυρο και μετακινήθηκε στο [300,0]-[1440,720]. Η μπάρα του MIUI είναι μόνο μια λαβή επάνω, με στρογγυλεμένες γωνίες.
+- [ ] Μένουν και οι δύο εφαρμογές ενεργές ταυτόχρονα; **Όχι στη δοκιμή.** Όταν άνοιξε το Spotify σε παράθυρο, το Maps (task 20) εξαφανίστηκε από το `am stack list`. Η μνήμη δεν ήταν οριακή (MemAvailable 696 MB). Υπόθεση προς έλεγχο: το MIUI επιτρέπει ένα μόνο παράθυρο τη φορά.
+- [ ] Κρύβει τα παράθυρα ένα άγγιγμα στην αριστερή στήλη; Δεν απαντήθηκε ακόμα (χειροκίνητη δοκιμή). Αν ναι, η στήλη γίνεται overlay (η άδεια `SYSTEM_ALERT_WINDOW` υπάρχει ήδη στο manifest)
+- [ ] Ελάχιστο πλάτος παραθύρου: δεν μετρήθηκε. Μπάρα τίτλου: ελάχιστη (λαβή).
+- [ ] Χωράνε και τα δύο ή χρειάζεται μικρότερη πυκνότητα οθόνης; Εκκρεμεί μέχρι να λυθεί το «ένα παράθυρο».
+
+Άλλα ευρήματα:
+- Η μπάρα πλοήγησης του συστήματος είναι δεξιά σε οριζόντια θέση (96 px, `mAppBounds` 0-1344), αλλά τα παράθυρα απλώνονται και πάνω της (έως 1440).
+- Η τωρινή αρχική οθόνη έχει αριστερή στήλη περίπου 540 px. Η «Οθόνη οδήγησης» θα χρειαστεί δική της, στενότερη (περίπου 300 px).
+- Οι ρυθμίσεις freeform και η οριζόντια θέση **παραμένουν ενεργές** στο κινητό (αρχικές τιμές στο `freeform-original.txt`, αναίρεση με `undo-freeform.bat`).
 
 ### Βήμα 3: υλοποίηση (μόνο αν περάσει η δοκιμή, με νέα έγκριση)
 
