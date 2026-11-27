@@ -60,3 +60,9 @@
 - Το Open Headunit έδειχνε «Ο διακομιστής κεντρικής μονάδας δεν εκτελείται» στη «Λειτουργία τηλεφώνου». Δεν δοκιμάστηκε ακόμα η Wireless Mode «Headunit Server» με το κουμπί Wi-Fi ή χειροκίνητη σύνδεση στο `127.0.0.1:5277`.
 - Ο χρήστης ζήτησε να σταματήσουμε εδώ.
 - Στο κινητό έμειναν: Android Auto 16.3 (αυτόματη ενημέρωση κλειστή), Headunit Reloaded, Open Headunit, APKMirror Installer. Δεν έχει επιβεβαιωθεί αν έτρεξε το `undo-freeform.bat`.
+
+## 2026-11-27: νέο project Galaxy J3 2017 (σχεδιασμός)
+
+- Ο χρήστης ζήτησε root και βελτιστοποίηση για Samsung Galaxy J3 2017, SM-J330FN, Android 9. Χρήση μόνο για μουσική, χωρίς δεδομένα. Αρχεία στο `tools/galaxy-j3`.
+- Έρευνα: υπάρχουν ανεπίσημο TWRP (XDA) και firmware Android 9 για το J330FN. Επιλέχθηκε το Magisk patch AP + Odin.
+- Γράφτηκε πλάνο 5 βημάτων στο `.claude/todo.md`. Εκκρεμεί έγκριση.
