@@ -66,3 +66,9 @@
 - Ο χρήστης ζήτησε root και βελτιστοποίηση για Samsung Galaxy J3 2017, SM-J330FN, Android 9. Χρήση μόνο για μουσική, χωρίς δεδομένα. Αρχεία στο `tools/galaxy-j3`.
 - Έρευνα: υπάρχουν ανεπίσημο TWRP (XDA) και firmware Android 9 για το J330FN. Επιλέχθηκε το Magisk patch AP + Odin.
 - Γράφτηκε πλάνο 5 βημάτων στο `.claude/todo.md`. Εκκρεμεί έγκριση.
+
+## 2026-11-27: Galaxy J3, αποτελέσματα ανάγνωσης
+
+- Το `tools/galaxy-j3/read-info.bat` έτρεξε: SM-J330FN, `j3y17lte`, Android 9 (patch 2021-04-01), AP/BL `J330FNXXS4CUD5`, CP `J330FNXXU4CTJ1`, 32-bit.
+- Ο bootloader είναι ήδη ξεκλείδωτος (orange) και ο Knox ήδη καμένος. Μάλλον το είχε ξεκλειδώσει κάποιος στο παρελθόν.
+- Υπάρχουν λογαριασμοί Google και Samsung. Το /data είναι 85% γεμάτο.
