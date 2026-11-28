@@ -1,0 +1,6 @@
+id=j3_audio_restart
+name=J3 Audio Restart (για ViPER4Android)
+version=v1
+versionCode=1
+author=car-multimedia
+description=Επανεκκινεί το σύστημα ήχου μετά την εκκίνηση, ώστε να φορτωθούν οι ρυθμίσεις εφέ των modules (π.χ. ViPER4Android) σε συσκευές με κρυπτογράφηση FDE.

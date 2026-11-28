@@ -106,3 +106,8 @@
 - Στο logcat: `ViPEREffect: Unable to create driver instance … Cannot initialize effect engine for type ec7178ec-… Error: -19`. Δηλαδή το σύστημα ήχου δεν έχει το εφέ (-ENODEV). Δεν φαίνεται σφάλμα dlopen.
 - Το Magisk δίνει root στο ViPER4Android. Το `adb shell su` απορρίπτεται (το Shell δεν εμφανίζεται στη λίστα).
 - Η εφαρμογή ζητά συνέχεια να εγκαταστήσει driver με τον παλιό τρόπο, οδηγώντας σε κύκλο επανεκκινήσεων. Συστάθηκε να μην το κάνει.
+
+## 2026-11-28: Galaxy J3, ViPER4Android: βρέθηκε η αιτία
+
+- Το `diag-audio.bat` έδειξε ότι τα configs έχουν σωστό patch, αλλά το audio HAL (pid 2627) τα διαβάζει περίπου 0,8 δευτερόλεπτα πριν το Magisk προσαρτήσει τα αρχεία του module. Αυτό οφείλεται στην κρυπτογράφηση FDE (block), όπου τα HAL ξεκινούν πριν το post-fs-data.
+- Φτιάχτηκε δικό μας Magisk module `j3-audio-restart-v1.zip`, που επανεκκινεί το `vendor.audio-hal-2-0` και τον `audioserver` αφού ολοκληρωθεί η εκκίνηση.
