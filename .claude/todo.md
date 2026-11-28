@@ -118,13 +118,13 @@
 - Το SoundAlive της Samsung δεν αναφέρεται πουθενά, οπότε μια σύγκρουση δεν αποκλείεται. Στο SoundAlive αφήνουμε κλειστά τα εφέ.
 
 Βήματα:
-- [ ] Στο κινητό: λήψη του zip από τα Releases του repo (v87)
-- [ ] Magisk → Modules → «Εγκατάσταση από αποθηκευτικό χώρο» → zip → επανεκκίνηση
-- [ ] Άνοιγμα ViPER4Android → έλεγχος ότι ο driver είναι «Installed / Processing: Yes»
-- [ ] Δοκιμή με Spotify/YouTube: ακουστικά, ηχείο, Bluetooth
+- [x] Στο κινητό: λήψη του zip από τα Releases του repo (v87)
+- [x] Magisk → Modules → «Εγκατάσταση από αποθηκευτικό χώρο» → zip → επανεκκίνηση
+- [x] Άνοιγμα ViPER4Android → ο driver δουλεύει (με το module επανεκκίνησης ήχου)
+- [x] Δοκιμή: δουλεύει
 - Αναίρεση: Magisk → Modules → διαγραφή του module → επανεκκίνηση
 
 ViPER, κατάσταση (2026-11-28): το module είναι ενεργό και τα configs έχουν patch, αλλά η εφαρμογή βγάζει `Error: -19` (το εφέ δεν φορτώνεται στο σύστημα ήχου). Ο χρήστης επέλεξε **Α: διάγνωση** (εναλλακτικά: Wavelet χωρίς root).
 - [x] `tools/galaxy-j3/diag-audio.bat` έτρεξε (2026-11-28): configs, `dumpsys media.audio_flinger`, ps, `ls -lZ` soundfx, logcat όλων των buffers (και φιλτραρισμένο), getenforce, δοκιμή `su` για dmesg/avc → φάκελος `diag-audio`
 - [x] Ανάλυση: **αιτία = σειρά εκκίνησης.** Το audio HAL φόρτωσε το `audio_effects_sec.xml` στις 16:30:07.429, ενώ το Magisk προσάρτησε τα αρχεία του ViPER στις 16:30:08.270 (κρυπτογράφηση FDE, `ro.crypto.type=block`). Το HAL δεν ξαναδιαβάζει το config, γι' αυτό το `v4a_fx` δεν υπάρχει στο «Libraries loaded» και βγαίνει `Error -19`. SELinux Enforcing, χωρίς σχετικό avc. Τα configs είναι σωστά.
-- [ ] Διόρθωση: δικό μας module `tools/galaxy-j3/j3-audio-restart-v1.zip` (service.sh: μετά το boot, `setprop ctl.restart vendor.audio-hal-2-0` και μετά `audioserver`). Εγκατάσταση από Magisk → επανεκκίνηση → έλεγχος στο ViPER. Αναίρεση: αφαίρεση του module.
+- [x] Διόρθωση: δικό μας module `tools/galaxy-j3/j3-audio-restart-v1.zip` (service.sh: μετά το boot, `setprop ctl.restart vendor.audio-hal-2-0` και μετά `audioserver`). Εγκατάσταση από Magisk → επανεκκίνηση → έλεγχος στο ViPER. Αναίρεση: αφαίρεση του module. **ΔΟΥΛΕΥΕΙ** (2026-11-28, επιβεβαίωση από τον χρήστη).

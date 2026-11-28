@@ -111,3 +111,8 @@
 
 - Το `diag-audio.bat` έδειξε ότι τα configs έχουν σωστό patch, αλλά το audio HAL (pid 2627) τα διαβάζει περίπου 0,8 δευτερόλεπτα πριν το Magisk προσαρτήσει τα αρχεία του module. Αυτό οφείλεται στην κρυπτογράφηση FDE (block), όπου τα HAL ξεκινούν πριν το post-fs-data.
 - Φτιάχτηκε δικό μας Magisk module `j3-audio-restart-v1.zip`, που επανεκκινεί το `vendor.audio-hal-2-0` και τον `audioserver` αφού ολοκληρωθεί η εκκίνηση.
+
+## 2026-11-28: Galaxy J3, ViPER4Android δουλεύει
+
+- Μετά την εγκατάσταση του `j3-audio-restart-v1.zip` και επανεκκίνηση, το ViPER4Android δουλεύει. Ο χρήστης το επιβεβαίωσε.
+- Ενεργά modules στο J3: ViPER4AndroidFX repackagedhoch87 και J3 Audio Restart v1. Και τα δύο χρειάζονται για να δουλεύει ο ViPER.
