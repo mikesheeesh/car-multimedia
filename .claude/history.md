@@ -98,3 +98,11 @@
 
 - Το `tools/galaxy-j3/debloat.bat` έτρεξε (λίστα 46 πακέτων για χρήση μουσικής, μαζί με το FOTA και τα animations 0.5x). Ο χρήστης ανέφερε ότι μετά την επανεκκίνηση όλα δουλεύουν.
 - Το project Galaxy J3 ολοκληρώθηκε: root με Magisk 31.1 και βελτιστοποίηση. Επαναφορά εφαρμογών με `restore.bat`, και του boot με Odin AP = `stock-boot.tar`.
+
+## 2026-11-28: Galaxy J3, ViPER4Android: ο driver δεν φορτώνεται
+
+- Το module `ViPER4AndroidFX repackagedhoch87` εγκαταστάθηκε και είναι ενεργό. Το πρώτο zip που κατέβηκε ήταν το «Source code» (εμφανίστηκε «not a Magisk module»).
+- Ο driver `/vendor/lib/soundfx/libv4a_fx.so` υπάρχει, και και τα 4 αρχεία `audio_effects` (`/vendor/etc/audio_effects.xml`, `audio_effects_sec.xml`, `audio_effects_common.conf`, `/system/etc/audio_effects.conf`) περιέχουν τις γραμμές `v4a`.
+- Στο logcat: `ViPEREffect: Unable to create driver instance … Cannot initialize effect engine for type ec7178ec-… Error: -19`. Δηλαδή το σύστημα ήχου δεν έχει το εφέ (-ENODEV). Δεν φαίνεται σφάλμα dlopen.
+- Το Magisk δίνει root στο ViPER4Android. Το `adb shell su` απορρίπτεται (το Shell δεν εμφανίζεται στη λίστα).
+- Η εφαρμογή ζητά συνέχεια να εγκαταστήσει driver με τον παλιό τρόπο, οδηγώντας σε κύκλο επανεκκινήσεων. Συστάθηκε να μην το κάνει.
