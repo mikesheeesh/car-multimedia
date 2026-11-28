@@ -123,3 +123,7 @@
 - [ ] Άνοιγμα ViPER4Android → έλεγχος ότι ο driver είναι «Installed / Processing: Yes»
 - [ ] Δοκιμή με Spotify/YouTube: ακουστικά, ηχείο, Bluetooth
 - Αναίρεση: Magisk → Modules → διαγραφή του module → επανεκκίνηση
+
+ViPER, κατάσταση (2026-11-28): το module είναι ενεργό και τα configs έχουν patch, αλλά η εφαρμογή βγάζει `Error: -19` (το εφέ δεν φορτώνεται στο σύστημα ήχου). Ο χρήστης επέλεξε **Α: διάγνωση** (εναλλακτικά: Wavelet χωρίς root).
+- [ ] `tools/galaxy-j3/diag-audio.bat`: configs, `dumpsys media.audio_flinger`, ps, `ls -lZ` soundfx, logcat όλων των buffers (και φιλτραρισμένο), getenforce, δοκιμή `su` για dmesg/avc → φάκελος `diag-audio`
+- [ ] Ανάλυση και πρόταση διόρθωσης (π.χ. SELinux, θέση στο sec.xml, βιβλιοθήκη libstdc++, σύγκρουση με SoundAlive)
