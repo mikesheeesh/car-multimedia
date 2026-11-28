@@ -33,17 +33,17 @@ if ((A @("devices")) -notmatch "`tdevice") {
 
 Write-Host ""
 Write-Host "[Root]" -ForegroundColor Cyan
-Write-Host ("  which su:            " + (A @("shell", "which su 2>/dev/null || echo (κανένα)")))
-Write-Host ("  αρχεία su:           " + (A @("shell", "ls /sbin/su /system/bin/su /system/xbin/su 2>/dev/null || echo (κανένα)")))
+Write-Host ("  which su:            " + (A @("shell", "which su 2>/dev/null || echo none")))
+Write-Host ("  αρχεία su:           " + (A @("shell", "ls /sbin/su /system/bin/su /system/xbin/su 2>/dev/null || echo none")))
 $pkgs = A @("shell", "pm list packages")
 $magiskApp = $pkgs -match "package:com\.topjohnwu\.magisk(\s|$)"
 Write-Host "  εφαρμογή Magisk:     $(if ($magiskApp) {'ναι'} else {'όχι'})"
-Write-Host ("  magisk -v:           " + (A @("shell", "magisk -v 2>/dev/null || echo (όχι)")))
+Write-Host ("  magisk -v:           " + (A @("shell", "magisk -v 2>/dev/null || echo no")))
 Write-Host ("  SuperSU:             " + $(if ($pkgs -match "eu\.chainfire\.supersu") {'ναι'} else {'όχι'}))
 
 Write-Host ""
 Write-Host "[Recovery]" -ForegroundColor Cyan
-$twrpDir = A @("shell", "ls -d /sdcard/TWRP 2>/dev/null || echo (όχι)")
+$twrpDir = A @("shell", "ls -d /sdcard/TWRP 2>/dev/null || echo no")
 Write-Host "  φάκελος TWRP:        $twrpDir"
 Write-Host "  (αν υπάρχει, κάποτε μπήκε TWRP. Δεν σημαίνει ότι υπάρχει ακόμα)"
 

@@ -72,3 +72,9 @@
 - Το `tools/galaxy-j3/read-info.bat` έτρεξε: SM-J330FN, `j3y17lte`, Android 9 (patch 2021-04-01), AP/BL `J330FNXXS4CUD5`, CP `J330FNXXU4CTJ1`, 32-bit.
 - Ο bootloader είναι ήδη ξεκλείδωτος (orange) και ο Knox ήδη καμένος. Μάλλον το είχε ξεκλειδώσει κάποιος στο παρελθόν.
 - Υπάρχουν λογαριασμοί Google και Samsung. Το /data είναι 85% γεμάτο.
+
+## 2026-11-28: Galaxy J3, έλεγχος root και λίστα εφαρμογών
+
+- Το `check-root.bat` έτρεξε. Δεν υπάρχει Magisk ούτε SuperSU. CSC: EUR. Κρυπτογραφημένο /data, boot στο `mmcblk0p9`.
+- Βρέθηκε σφάλμα στο script (το `echo (κανένα)` σπάει το `sh`), που διορθώθηκε.
+- Λήφθηκε η λίστα των 277 πακέτων για τη λίστα debloat.

@@ -90,12 +90,12 @@
 - [ ] Αφαίρεση λογαριασμού Google και Samsung από το κινητό (λόγω FRP)
 
 ### J3 Βήμα 1β: έλεγχος υπάρχοντος root και λίστα εφαρμογών
-- [ ] `check-root.bat`: su ή Magisk, ίχνη TWRP, partitions boot/recovery, verity, κρυπτογράφηση, CSC (2η προσπάθεια), χώρος, λίστα πακέτων → `j3-check.txt`, `j3-packages.txt`
+- [x] `check-root.bat` έτρεξε (2026-11-28): δεν υπάρχει εφαρμογή Magisk ούτε SuperSU. Οι έλεγχοι `su` και TWRP απέτυχαν λόγω σφάλματος του script (παρενθέσεις στο `echo`), που διορθώθηκε. Boot στο `mmcblk0p9`, recovery στο `mmcblk0p10`, κρυπτογράφηση: encrypted, verified boot: orange. **CSC: EUR** (Ελλάδα, από `persist.audio.sales_code`). 277 πακέτα. Ελεύθερα 1,3 GB. Εγκατεστημένα: Nova Launcher, Android Auto, Microsoft Office, Facebook, Skype, upday.
 
 ### J3 Βήμα 2: λήψεις στον laptop
 - [ ] Samsung USB Driver (επίσημο site της Samsung)
 - [ ] Odin
-- [ ] Firmware με AP `J330FNXXS4CUD5` (οποιοδήποτε CSC) → εξαγωγή μόνο του `boot.img` (ή `boot.img.lz4`) από το αρχείο AP
+- [ ] Firmware SM-J330FN / **EUR** με AP `J330FNXXS4CUD5` (π.χ. με Bifrost) → εξαγωγή μόνο του `boot.img` (ή `boot.img.lz4`) από το αρχείο AP
 
 ### J3 Βήμα 3: (καταργήθηκε) ο bootloader είναι ήδη ξεκλείδωτος
 
