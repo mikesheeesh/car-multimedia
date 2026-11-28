@@ -80,7 +80,7 @@
 Μέθοδος: **Magisk patch του αρχείου AP** του επίσημου firmware και φόρτωμα με **Odin** (επίσημη μέθοδος Magisk για Samsung, χωρίς ανεπίσημο TWRP). Εναλλακτική αν αποτύχει: TWRP (XDA, ανεπίσημο) και Magisk.
 **Μόνιμη συνέπεια:** καίγεται ο Knox (Samsung Pay και Ασφαλής φάκελος χάνονται για πάντα).
 
-**Κατάσταση:** το Βήμα 1 έτρεξε (2026-11-27). **Ο bootloader είναι ήδη ξεκλείδωτος** (`flash.locked=0`, verified boot `orange`) και ο Knox έχει ήδη καεί (`warranty_bit=1`). Άρα το Βήμα 3 (ξεκλείδωμα με σβήσιμο) μάλλον δεν χρειάζεται. Το αναθεωρημένο πλάνο εγκρίθηκε (2026-11-27): root χωρίς σβήσιμο, με patch μόνο του boot. Γράφτηκε το `check-root.bat` (J3 Βήμα 1β) και περιμένουμε τα `j3-check.txt` και `j3-packages.txt`.
+**Κατάσταση:** το Βήμα 1 έτρεξε (2026-11-27). **Ο bootloader είναι ήδη ξεκλείδωτος** (`flash.locked=0`, verified boot `orange`) και ο Knox έχει ήδη καεί (`warranty_bit=1`). Άρα το Βήμα 3 (ξεκλείδωμα με σβήσιμο) μάλλον δεν χρειάζεται. Το αναθεωρημένο πλάνο εγκρίθηκε (2026-11-27): root χωρίς σβήσιμο, με patch μόνο του boot. Τα Βήματα 1β και 2 (firmware) ολοκληρώθηκαν. Γράφτηκε το `prepare-boot.bat`. Εκκρεμεί η απάντηση του χρήστη για τη λίστα debloat.
 
 Στοιχεία: AP/BL `J330FNXXS4CUD5`, CP `J330FNXXU4CTJ1`, Android 9, patch ασφαλείας 2021-04-01, armeabi-v7a (32-bit), RAM 1,8 GB, /data 85% γεμάτο (1,1 GB ελεύθερα). Το CSC δεν διαβάστηκε (κενές ιδιότητες). Δεν πειράζει: το boot.img είναι ίδιο σε όλα τα CSC με το ίδιο AP. Υπάρχουν λογαριασμοί Google και Samsung.
 
@@ -95,7 +95,8 @@
 ### J3 Βήμα 2: λήψεις στον laptop
 - [ ] Samsung USB Driver (επίσημο site της Samsung)
 - [ ] Odin
-- [ ] Firmware SM-J330FN / **EUR** με AP `J330FNXXS4CUD5` (π.χ. με Bifrost) → εξαγωγή μόνο του `boot.img` (ή `boot.img.lz4`) από το αρχείο AP
+- [x] Firmware SM-J330FN / **EUR** κατέβηκε με Bifrost (2026-11-28). Αρχικά κατέβηκε κατά λάθος η έκδοση arm64 του Bifrost και μετά η x64.
+- [ ] `prepare-boot.bat`: εξαγωγή μόνο του AP από το zip → έλεγχος έκδοσης `J330FNXXS4CUD5` → `boot.img(.lz4)` → `boot.tar` (ustar) + `stock-boot.tar` → `adb push` στο Download
 
 ### J3 Βήμα 3: (καταργήθηκε) ο bootloader είναι ήδη ξεκλείδωτος
 
