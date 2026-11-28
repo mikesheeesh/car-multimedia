@@ -109,3 +109,17 @@
 ### J3 Βήμα 5: βελτιστοποίηση για μουσική
 - [x] `debloat.bat` με `packages.txt` (46 πακέτα, μαζί με το FOTA) έτρεξε, και μετά την επανεκκίνηση όλα δουλεύουν κανονικά (2026-11-28)
 - [x] Animations 0.5x (μέσα στο debloat.bat)
+
+### J3 Βήμα 6 (προαιρετικό): ViPER4Android για καλύτερο ήχο
+
+Έρευνα (2026-11-28):
+- Επιλογή: **ViPER4Android Repackaged** (`programminghoch10/ViPER4AndroidRepackaged`), module του Magisk. Τελευταία έκδοση: v87, Φεβρουάριος 2024.
+- Ελέγχθηκε στον κώδικα: ελάχιστο Android 9 (`MINAPI=28`). Ο driver `system/vendor/lib/soundfx/libv4a_fx.so` είναι **ELF 32-bit ARM**, άρα ταιριάζει στο J3 (armeabi-v7a). Εγκαθιστά μόνο του την εφαρμογή (`com.pittvandewitt.viperfx`). Απαιτεί Magisk ≥ 27 (έχουμε 31.1).
+- Το SoundAlive της Samsung δεν αναφέρεται πουθενά, οπότε μια σύγκρουση δεν αποκλείεται. Στο SoundAlive αφήνουμε κλειστά τα εφέ.
+
+Βήματα:
+- [ ] Στο κινητό: λήψη του zip από τα Releases του repo (v87)
+- [ ] Magisk → Modules → «Εγκατάσταση από αποθηκευτικό χώρο» → zip → επανεκκίνηση
+- [ ] Άνοιγμα ViPER4Android → έλεγχος ότι ο driver είναι «Installed / Processing: Yes»
+- [ ] Δοκιμή με Spotify/YouTube: ακουστικά, ηχείο, Bluetooth
+- Αναίρεση: Magisk → Modules → διαγραφή του module → επανεκκίνηση
