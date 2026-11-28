@@ -96,12 +96,12 @@
 - [ ] Samsung USB Driver (επίσημο site της Samsung)
 - [ ] Odin
 - [x] Firmware SM-J330FN / **EUR** κατέβηκε με Bifrost (2026-11-28). Αρχικά κατέβηκε κατά λάθος η έκδοση arm64 του Bifrost και μετά η x64.
-- [ ] `prepare-boot.bat`: εξαγωγή μόνο του AP από το zip → έλεγχος έκδοσης `J330FNXXS4CUD5` → `boot.img(.lz4)` → `boot.tar` (ustar) + `stock-boot.tar` → `adb push` στο Download
+- [x] `prepare-boot.bat`: εξαγωγή μόνο του AP από το zip → έλεγχος έκδοσης `J330FNXXS4CUD5` → `boot.img(.lz4)` → `boot.tar` (ustar) + `stock-boot.tar` → `adb push` στο Download
 
 ### J3 Βήμα 3: (καταργήθηκε) ο bootloader είναι ήδη ξεκλείδωτος
 
 ### J3 Βήμα 4: root χωρίς σβήσιμο
-- [ ] `boot.img` σε αρχείο `boot.tar` → στο κινητό → Magisk «Επιλογή και επιδιόρθωση» → `magisk_patched….tar`
+- [x] `boot.tar` → Magisk 31.1 «Επιλογή και επιδιόρθωση» → `magisk_patched….tar` (2026-11-28). Πρώτα απέτυχε με «Process error»· πέτυχε αφού δόθηκε στο Magisk η άδεια Αποθήκευσης.
 - [ ] Odin: **μόνο AP** = `magisk_patched….tar` → φόρτωμα (δεν σβήνονται δεδομένα)
 - [ ] Έλεγχος ότι το Magisk γράφει «Installed», και δοκιμές εκκίνησης (επανεκκίνηση, σβήσιμο/άναμμα, με φορτιστή)
 - [ ] Αναίρεση αν κολλήσει: Odin με AP = το αρχικό `boot.tar`

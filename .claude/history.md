@@ -78,3 +78,8 @@
 - Το `check-root.bat` έτρεξε. Δεν υπάρχει Magisk ούτε SuperSU. CSC: EUR. Κρυπτογραφημένο /data, boot στο `mmcblk0p9`.
 - Βρέθηκε σφάλμα στο script (το `echo (κανένα)` σπάει το `sh`), που διορθώθηκε.
 - Λήφθηκε η λίστα των 277 πακέτων για τη λίστα debloat.
+
+## 2026-11-28: Galaxy J3, patch του boot με Magisk
+
+- Το `prepare-boot.bat` έτρεξε και το `boot.tar` πήγε στο κινητό.
+- Το Magisk 31.1 έβγαλε «Process error» μέχρι να του δοθεί η άδεια Αποθήκευσης (το ίδιο είχε γίνει και στο Redmi). Μετά δημιουργήθηκε το `magisk_patched….tar`.
