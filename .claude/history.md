@@ -93,3 +93,8 @@
 
 - Μετά την επαναφορά: αρχική ρύθμιση, Magisk 31.1 «Installed» και δοκιμές εκκίνησης. Ο χρήστης ανέφερε «όλα οκ».
 - Το αρχικό boot υπάρχει στο `tools/galaxy-j3/stock-boot.tar` του laptop (επαναφορά με Odin AP).
+
+## 2026-11-28: Galaxy J3, debloat και ολοκλήρωση
+
+- Το `tools/galaxy-j3/debloat.bat` έτρεξε (λίστα 46 πακέτων για χρήση μουσικής, μαζί με το FOTA και τα animations 0.5x). Ο χρήστης ανέφερε ότι μετά την επανεκκίνηση όλα δουλεύουν.
+- Το project Galaxy J3 ολοκληρώθηκε: root με Magisk 31.1 και βελτιστοποίηση. Επαναφορά εφαρμογών με `restore.bat`, και του boot με Odin AP = `stock-boot.tar`.
