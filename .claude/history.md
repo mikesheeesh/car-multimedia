@@ -122,3 +122,11 @@
 - Α: νέα ρύθμιση «Ύπνος πριν το πλήρες σβήσιμο» (προεπιλογή 12 ώρες) και «Wi-Fi/δεδομένα/Bluetooth κλειστά στον ύπνο». Όταν κόβεται το ρεύμα: οθόνη off και ασύρματα off (η κατάσταση αποθηκεύεται), και alarm (`setAndAllowWhileIdle`) για πλήρες σβήσιμο. Όταν έρχεται ρεύμα: ακύρωση του alarm και επαναφορά. Αρχεία: `SleepManager.kt` (μαζί με `ShutdownReceiver`), `PowerWatcherService.kt`, `Prefs.kt`, `preferences.xml`, `arrays.xml`, manifest.
 - Β: Magisk module `tools/redmi7a/car-fastboot-v1.zip`: `debug.sf.nobootanimation=1`, και `service.sh` που ξεκινά τον PowerWatcherService με `from_boot` μόλις γίνει `sys.boot_completed=1` και υπάρχει ρεύμα.
 - Τίποτα δεν έχει δοκιμαστεί ακόμα στη συσκευή.
+
+## 2026-12-20: Redmi 7A, γρήγορο άναμμα: εγκατάσταση και δοκιμή
+
+- Το cloud session συνδέθηκε στον laptop μέσω Remote Control (φάκελος `car-multimedia-main`) και δούλεψε απευθείας με adb.
+- Εγκατάσταση: APK 1.0.5 με `su pm install` και module `car-fastboot-v1.zip` με `magisk --install-module`. Το Git Bash χάλασε τις διαδρομές `/data/...` στο `adb push`, οπότε χρησιμοποιήθηκε PowerShell.
+- Μέτρηση επανεκκίνησης: πριν 51,8/55,7 s, μετά 48,3/51,1 s (περίπου 4,6 s κέρδος από το Β).
+- Ύπνος (προσομοίωση): μπήκε σε ύπνο μετά από 27 s και ξύπνησε σε 0,4 s (αρχική σε 0,6 s). Wi-Fi και dashcam επανήλθαν.
+- Οι ρυθμίσεις auto/root/power_off του χρήστη ήταν κλειστές. Ενεργοποιήθηκαν για τη δοκιμή και επανήλθαν (backup και restore του shared_prefs με `cat`, για να μείνουν ίδια owner και context).

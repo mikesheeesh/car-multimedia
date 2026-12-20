@@ -145,6 +145,10 @@ ViPER, κατάσταση (2026-11-28): το module είναι ενεργό κα
 ### Β. Πιο γρήγορη πλήρης εκκίνηση: γράφτηκε το `tools/redmi7a/car-fastboot-v1.zip`, αδοκίμαστο
 - [x] `debug.sf.nobootanimation=1` (χωρίς animation εκκίνησης)
 - [x] `service.sh`: μόλις `sys.boot_completed=1` και υπάρχει ρεύμα → εκκίνηση του PowerWatcherService ως root (χωρίς αναμονή για το BOOT_COMPLETED του MIUI)
-- [ ] Μέτρηση πριν/μετά με χρονόμετρο (μίζα → αρχική οθόνη)
-- [ ] `tools/redmi7a/install-fast.bat`: εγκαθιστά το APK (root `pm install`, παρακάμπτει τον περιορισμό USB του MIUI) και το module (`magisk --install-module`). Μετρά την επανεκκίνηση πριν και μετά, και δοκιμάζει ύπνο/ξύπνημα με `dumpsys battery unplug/reset` → `fast-log.txt`
+- [x] Μέτρηση (adb reboot): πριν 51,8 s boot / 55,7 s αρχική → μετά 48,3 s / 51,1 s
+- [x] (Έγινε απευθείας από το cloud session μέσω Remote Control στον laptop, αντί για το script) `tools/redmi7a/install-fast.bat`: εγκαθιστά το APK (root `pm install`, παρακάμπτει τον περιορισμό USB του MIUI) και το module (`magisk --install-module`). Μετρά την επανεκκίνηση πριν και μετά, και δοκιμάζει ύπνο/ξύπνημα με `dumpsys battery unplug/reset` → `fast-log.txt`
 - [ ] Δοκιμή στο αυτοκίνητο: πραγματική μίζα, πλήρες άναμμα από σβηστό
+
+**Αποτελέσματα (2026-12-20):** εγκαταστάθηκαν το APK 1.0.5 (root `pm install`) και το module `car_fastboot` (`nobootanimation=1` ✔).
+Δοκιμή ύπνου με προσομοίωση (`dumpsys battery unplug/reset`): ύπνος μετά από 27 s (οθόνη Dozing, Wi-Fi off, κατάσταση αποθηκευμένη) → ξύπνημα: **οθόνη σε 0,4 s, αρχική σε 0,6 s**, Wi-Fi ξανά on, dashcam ξεκίνησε.
+**Προσοχή:** στο κινητό οι ρυθμίσεις `auto_enabled`, `use_root`, `power_off` ήταν **false**. Ενεργοποιήθηκαν μόνο για τη δοκιμή και **επανήλθαν σε false** κατά αίτημα του χρήστη. Για να δουλέψει ο ύπνος στο αυτοκίνητο πρέπει να ενεργοποιηθούν.
