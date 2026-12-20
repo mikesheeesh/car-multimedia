@@ -137,3 +137,5 @@
 - Σχέδιο: μπλε αυτοκινητάκι + «HYUNDAI» (Inter Display, όχι το επίσημο σήμα) + «ACCENT» + «CAR MULTIMEDIA», γυρισμένο για ROTATION_90 (μετρήθηκε από το κινητό στη θέση του αμαξιού).
 - Αρχικά αντίγραφα στον laptop: `tools\redmi7a\splash-backup\splash_orig.img` και `bootanimation_orig.zip`.
 - Το `car-fastboot` v2 αντικατέστησε το v1: αφαιρέθηκε το `nobootanimation` και μπήκε δικό μας `bootanimation.zip`.
+
+- Ο χρήστης επιβεβαίωσε οπτικά ότι το logo του bootloader και το animation είναι όρθια και καθαρά («όλα οκ»).
