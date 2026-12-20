@@ -47,7 +47,9 @@ class PowerWatcherService : Service() {
     private val powerLost = Runnable { onPowerLost() }
     private val shutdown = Runnable {
         if (!poweredSession && !Power.isCharging(this)) {
-            RootShell.runAsync("svc power shutdown || reboot -p")
+            val hours = Prefs.sleepHours(this)
+            if (hours > 0) SleepManager.enterSleep(this, hours)
+            else RootShell.runAsync("svc power shutdown || reboot -p")
         }
     }
     private val screenOff = Runnable {
@@ -77,6 +79,8 @@ class PowerWatcherService : Service() {
             addAction(Intent.ACTION_POWER_DISCONNECTED)
         }
         ContextCompat.registerReceiver(this, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
+        // Αν το κινητό είχε σβήσει από τον ύπνο, ξανανοίγουν τα ασύρματα.
+        if (Prefs.useRoot(this) && Power.isCharging(this)) SleepManager.restoreRadios(this)
         // Αν ανοίξει ενώ ήδη φορτίζει (π.χ. στο σπίτι), δεν ξεκινά τίποτα μόνο του.
         poweredSession = Power.isCharging(this)
     }
@@ -105,7 +109,10 @@ class PowerWatcherService : Service() {
         handler.removeCallbacks(screenOff)
         if (poweredSession) return
         poweredSession = true
-        if (Prefs.useRoot(this)) RootShell.runAsync("input keyevent 224")
+        if (Prefs.useRoot(this)) {
+            SleepManager.wake(this)
+            RootShell.runAsync("input keyevent 224")
+        }
         if (Prefs.autoOpenHome(this)) launchHome()
         if (Prefs.autoDashcam(this) && hasPerm(Manifest.permission.CAMERA)) {
             DashcamService.send(this, DashcamService.ACTION_START)
@@ -119,7 +126,11 @@ class PowerWatcherService : Service() {
         if (Prefs.useRoot(this)) {
             if (Prefs.powerOffOnUnplug(this)) {
                 // Χρόνος για να ολοκληρωθεί και να αποθηκευτεί το τελευταίο αρχείο του dashcam.
-                toast("Το κινητό θα απενεργοποιηθεί σε 10 δευτερόλεπτα")
+                val hours = Prefs.sleepHours(this)
+                toast(
+                    if (hours > 0) "Ύπνος σε 10 δευτερόλεπτα (σβήνει εντελώς μετά από $hours ώρες)"
+                    else "Το κινητό θα απενεργοποιηθεί σε 10 δευτερόλεπτα"
+                )
                 handler.postDelayed(shutdown, 10_000)
             } else {
                 handler.postDelayed(screenOff, 4000)

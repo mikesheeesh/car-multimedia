@@ -28,6 +28,9 @@ object Prefs {
     fun navApp(c: Context) = str(c, "nav_app", "auto")
     fun useRoot(c: Context) = sp(c).getBoolean("use_root", false)
     fun powerOffOnUnplug(c: Context) = sp(c).getBoolean("power_off", true)
+    /** Ώρες ύπνου πριν το πλήρες σβήσιμο. 0 = σβήνει αμέσως. */
+    fun sleepHours(c: Context) = str(c, "sleep_hours", "12").toIntOrNull()?.coerceIn(0, 72) ?: 12
+    fun sleepRadiosOff(c: Context) = sp(c).getBoolean("sleep_radios_off", true)
 
     // Εσωτερική κατάσταση: αν η εφαρμογή κλείσει από το σύστημα, συνεχίζει την εγγραφή.
     fun wasRecording(c: Context) = sp(c).getBoolean("state_was_recording", false)

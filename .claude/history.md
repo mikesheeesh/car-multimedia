@@ -116,3 +116,9 @@
 
 - Μετά την εγκατάσταση του `j3-audio-restart-v1.zip` και επανεκκίνηση, το ViPER4Android δουλεύει. Ο χρήστης το επιβεβαίωσε.
 - Ενεργά modules στο J3: ViPER4AndroidFX repackagedhoch87 και J3 Audio Restart v1. Και τα δύο χρειάζονται για να δουλεύει ο ViPER.
+
+## 2026-12-20: Redmi 7A, πιο γρήγορο άναμμα (υλοποίηση)
+
+- Α: νέα ρύθμιση «Ύπνος πριν το πλήρες σβήσιμο» (προεπιλογή 12 ώρες) και «Wi-Fi/δεδομένα/Bluetooth κλειστά στον ύπνο». Όταν κόβεται το ρεύμα: οθόνη off και ασύρματα off (η κατάσταση αποθηκεύεται), και alarm (`setAndAllowWhileIdle`) για πλήρες σβήσιμο. Όταν έρχεται ρεύμα: ακύρωση του alarm και επαναφορά. Αρχεία: `SleepManager.kt` (μαζί με `ShutdownReceiver`), `PowerWatcherService.kt`, `Prefs.kt`, `preferences.xml`, `arrays.xml`, manifest.
+- Β: Magisk module `tools/redmi7a/car-fastboot-v1.zip`: `debug.sf.nobootanimation=1`, και `service.sh` που ξεκινά τον PowerWatcherService με `from_boot` μόλις γίνει `sys.boot_completed=1` και υπάρχει ρεύμα.
+- Τίποτα δεν έχει δοκιμαστεί ακόμα στη συσκευή.

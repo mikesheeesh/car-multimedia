@@ -1,0 +1,6 @@
+id=car_fastboot
+name=Car Fastboot (Redmi 7A)
+version=v1
+versionCode=1
+author=car-multimedia
+description=Πιο γρήγορο άναμμα στο αυτοκίνητο: χωρίς animation εκκίνησης, και το Car Multimedia ξεκινά μόλις ολοκληρωθεί η εκκίνηση όταν υπάρχει ρεύμα.

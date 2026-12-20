@@ -1,0 +1,2 @@
+# Χωρίς animation εκκίνησης (μαύρη οθόνη αντί για το logo που κινείται).
+debug.sf.nobootanimation=1

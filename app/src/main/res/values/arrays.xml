@@ -73,4 +73,21 @@
         <item>com.waze</item>
         <item>com.google.android.apps.maps</item>
     </string-array>
+
+    <string-array name="sleep_entries">
+        <item>Χωρίς ύπνο (σβήνει αμέσως)</item>
+        <item>1 ώρα</item>
+        <item>4 ώρες</item>
+        <item>8 ώρες</item>
+        <item>12 ώρες</item>
+        <item>24 ώρες</item>
+    </string-array>
+    <string-array name="sleep_values">
+        <item>0</item>
+        <item>1</item>
+        <item>4</item>
+        <item>8</item>
+        <item>12</item>
+        <item>24</item>
+    </string-array>
 </resources>

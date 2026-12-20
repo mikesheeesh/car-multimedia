@@ -127,7 +127,23 @@
             app:key="power_off"
             app:dependency="use_root"
             app:title="Πλήρης απενεργοποίηση όταν κοπεί το ρεύμα"
-            app:summary="Αποθηκεύει την εγγραφή και σβήνει το κινητό. Για αυτόματο άναμμα με το ρεύμα τρέξε το boot-on-charge.bat"
+            app:summary="Αποθηκεύει την εγγραφή και σβήνει (ή κοιμίζει) το κινητό. Για αυτόματο άναμμα με το ρεύμα τρέξε το boot-on-charge.bat"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <ListPreference
+            app:key="sleep_hours"
+            app:dependency="power_off"
+            app:title="Ύπνος πριν το πλήρες σβήσιμο"
+            app:summary="%s: όσο κοιμάται, ανάβει ακαριαία με τη μίζα"
+            app:defaultValue="12"
+            app:entries="@array/sleep_entries"
+            app:entryValues="@array/sleep_values"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="sleep_radios_off"
+            app:dependency="power_off"
+            app:title="Wi-Fi, δεδομένα και Bluetooth κλειστά στον ύπνο"
+            app:summary="Λιγότερη κατανάλωση μπαταρίας. Ξανανοίγουν με τη μίζα"
             app:defaultValue="true"
             app:iconSpaceReserved="false" />
         <Preference
