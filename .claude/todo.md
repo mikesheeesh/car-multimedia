@@ -146,4 +146,5 @@ ViPER, κατάσταση (2026-11-28): το module είναι ενεργό κα
 - [x] `debug.sf.nobootanimation=1` (χωρίς animation εκκίνησης)
 - [x] `service.sh`: μόλις `sys.boot_completed=1` και υπάρχει ρεύμα → εκκίνηση του PowerWatcherService ως root (χωρίς αναμονή για το BOOT_COMPLETED του MIUI)
 - [ ] Μέτρηση πριν/μετά με χρονόμετρο (μίζα → αρχική οθόνη)
-- [ ] Δοκιμή στο αυτοκίνητο: (1) σύντομη στάση → ακαριαίο άναμμα, (2) πλήρης εκκίνηση με το module, (3) επαναφορά Wi-Fi/Bluetooth
+- [ ] `tools/redmi7a/install-fast.bat`: εγκαθιστά το APK (root `pm install`, παρακάμπτει τον περιορισμό USB του MIUI) και το module (`magisk --install-module`). Μετρά την επανεκκίνηση πριν και μετά, και δοκιμάζει ύπνο/ξύπνημα με `dumpsys battery unplug/reset` → `fast-log.txt`
+- [ ] Δοκιμή στο αυτοκίνητο: πραγματική μίζα, πλήρες άναμμα από σβηστό
