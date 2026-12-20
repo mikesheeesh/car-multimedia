@@ -152,3 +152,14 @@ ViPER, κατάσταση (2026-11-28): το module είναι ενεργό κα
 **Αποτελέσματα (2026-12-20):** εγκαταστάθηκαν το APK 1.0.5 (root `pm install`) και το module `car_fastboot` (`nobootanimation=1` ✔).
 Δοκιμή ύπνου με προσομοίωση (`dumpsys battery unplug/reset`): ύπνος μετά από 27 s (οθόνη Dozing, Wi-Fi off, κατάσταση αποθηκευμένη) → ξύπνημα: **οθόνη σε 0,4 s, αρχική σε 0,6 s**, Wi-Fi ξανά on, dashcam ξεκίνησε.
 **Προσοχή:** στο κινητό οι ρυθμίσεις `auto_enabled`, `use_root`, `power_off` ήταν **false**. Ενεργοποιήθηκαν μόνο για τη δοκιμή και **επανήλθαν σε false** κατά αίτημα του χρήστη. Για να δουλέψει ο ύπνος στο αυτοκίνητο πρέπει να ενεργοποιηθούν.
+
+---
+
+## Νέο: Redmi 7A: οριζόντιο logo εκκίνησης (Hyundai Accent + μπλε αυτοκινητάκι) (2026-12-20)
+
+- [x] Ανάλυση `splash` (`mmcblk0p45`, 16 MB): 4 εικόνες Qualcomm «SPLASH!!» 720x1440 RLE24 στα 1024 (Redmi), 102400 (Fastboot), 716800 (Redmi με κλειδαριά), 819200 (σφάλμα). Αντίγραφο στον laptop: `tools\redmi7a\splash-backup\splash_orig.img` (SHA256 772f2b69…0595) και `bootanimation_orig.zip`.
+- [x] Σχέδιο `tools/redmi7a/branding/logo.html` → `logo-landscape.png`. Το κινητό στο αμάξι είναι σε **ROTATION_90** (κάμερα αριστερά) → εικόνα γυρισμένη 90° δεξιόστροφα (`logo-portrait-rot90.png`) → `logo.rle24` (61.732 bytes, 121 blocks, έλεγχος αποσυμπίεσης ✔).
+- [x] `make_splash.py`: αλλάζει μόνο τις εικόνες στα 1024 και 716800 και ελέγχει ότι τα υπόλοιπα bytes μένουν ίδια.
+- [x] Module `car-fastboot-v2.zip`: αφαιρέθηκε το `nobootanimation`, και μπήκε `system/media/bootanimation.zip` (720x1440, ίδια εικόνα, STORED).
+- [ ] Στον laptop: λήψη, `make_splash.py`, `dd` στο `splash` με root, επαλήθευση με επανάγνωση (hash), εγκατάσταση module v2, επανεκκίνηση και έλεγχος
+- Επαναφορά: `dd if=splash_orig.img of=/dev/block/bootdevice/by-name/splash`. Για το animation: αφαίρεση του module ή επιστροφή στο v1.
