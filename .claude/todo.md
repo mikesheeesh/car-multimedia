@@ -161,5 +161,6 @@ ViPER, κατάσταση (2026-11-28): το module είναι ενεργό κα
 - [x] Σχέδιο `tools/redmi7a/branding/logo.html` → `logo-landscape.png`. Το κινητό στο αμάξι είναι σε **ROTATION_90** (κάμερα αριστερά) → εικόνα γυρισμένη 90° δεξιόστροφα (`logo-portrait-rot90.png`) → `logo.rle24` (61.732 bytes, 121 blocks, έλεγχος αποσυμπίεσης ✔).
 - [x] `make_splash.py`: αλλάζει μόνο τις εικόνες στα 1024 και 716800 και ελέγχει ότι τα υπόλοιπα bytes μένουν ίδια.
 - [x] Module `car-fastboot-v2.zip`: αφαιρέθηκε το `nobootanimation`, και μπήκε `system/media/bootanimation.zip` (720x1440, ίδια εικόνα, STORED).
-- [ ] Στον laptop: λήψη, `make_splash.py`, `dd` στο `splash` με root, επαλήθευση με επανάγνωση (hash), εγκατάσταση module v2, επανεκκίνηση και έλεγχος
+- [x] Στον laptop (2026-12-20): `make_splash.py` → `splash_new.img` (SHA256 c35cb7b3…bf99), `dd` στο `splash` και επανάγνωση με ίδιο hash ✔. Module v2 εγκαταστάθηκε, το `/system/media/bootanimation.zip` είναι το δικό μας (27.478 bytes), και το BootAnimation τρέχει. Εκκίνηση 50,2 s / αρχική 52,9 s.
+- [ ] Οπτική επιβεβαίωση από τον χρήστη (logo bootloader και animation όρθια με την κάμερα αριστερά)
 - Επαναφορά: `dd if=splash_orig.img of=/dev/block/bootdevice/by-name/splash`. Για το animation: αφαίρεση του module ή επιστροφή στο v1.

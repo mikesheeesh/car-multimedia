@@ -130,3 +130,10 @@
 - Μέτρηση επανεκκίνησης: πριν 51,8/55,7 s, μετά 48,3/51,1 s (περίπου 4,6 s κέρδος από το Β).
 - Ύπνος (προσομοίωση): μπήκε σε ύπνο μετά από 27 s και ξύπνησε σε 0,4 s (αρχική σε 0,6 s). Wi-Fi και dashcam επανήλθαν.
 - Οι ρυθμίσεις auto/root/power_off του χρήστη ήταν κλειστές. Ενεργοποιήθηκαν για τη δοκιμή και επανήλθαν (backup και restore του shared_prefs με `cat`, για να μείνουν ίδια owner και context).
+
+## 2026-12-20: Redmi 7A, οριζόντιο logo εκκίνησης
+
+- Το `splash` (`mmcblk0p45`) έχει 4 εικόνες Qualcomm RLE24 720x1440. Αλλάχτηκαν μόνο οι δύο «Redmi» (offsets 1024 και 716800). Το Fastboot και η οθόνη σφάλματος έμειναν ίδια.
+- Σχέδιο: μπλε αυτοκινητάκι + «HYUNDAI» (Inter Display, όχι το επίσημο σήμα) + «ACCENT» + «CAR MULTIMEDIA», γυρισμένο για ROTATION_90 (μετρήθηκε από το κινητό στη θέση του αμαξιού).
+- Αρχικά αντίγραφα στον laptop: `tools\redmi7a\splash-backup\splash_orig.img` και `bootanimation_orig.zip`.
+- Το `car-fastboot` v2 αντικατέστησε το v1: αφαιρέθηκε το `nobootanimation` και μπήκε δικό μας `bootanimation.zip`.
