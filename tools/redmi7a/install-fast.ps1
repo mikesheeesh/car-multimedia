@@ -38,13 +38,13 @@ function MeasureReboot($label) {
     Start-Sleep -Seconds 3
     if (-not (WaitBoot)) { Write-Host "  Δεν ολοκληρώθηκε η εκκίνηση σε 90''." -ForegroundColor Red; return }
     $boot = $sw.Elapsed.TotalSeconds
-    $home = $null
+    $homeAt = $null
     for ($i = 0; $i -lt 120; $i++) {
-        if (HomeShown) { $home = $sw.Elapsed.TotalSeconds; break }
+        if (HomeShown) { $homeAt = $sw.Elapsed.TotalSeconds; break }
         Start-Sleep -Milliseconds 500
     }
     Write-Host ("  Εκκίνηση συστήματος:        {0,5:N1} δευτ." -f $boot)
-    if ($home) { Write-Host ("  Αρχική Car Multimedia:      {0,5:N1} δευτ." -f $home) -ForegroundColor Green }
+    if ($homeAt) { Write-Host ("  Αρχική Car Multimedia:      {0,5:N1} δευτ." -f $homeAt) -ForegroundColor Green }
     else { Write-Host "  Η αρχική του Car Multimedia δεν εμφανίστηκε σε 60'' μετά την εκκίνηση." -ForegroundColor Yellow }
 }
 
@@ -112,14 +112,14 @@ if ($slept) {
 Write-Host "[Ξύπνημα] Προσομοίωση: έρχεται ρεύμα..." -ForegroundColor Cyan
 $sw = [Diagnostics.Stopwatch]::StartNew()
 A @("shell", "dumpsys battery reset") | Out-Null
-$wake = $null; $home = $null
+$wake = $null; $homeAt = $null
 for ($i = 0; $i -lt 100; $i++) {
     if (-not $wake -and (Awake)) { $wake = $sw.Elapsed.TotalSeconds }
-    if ($wake -and (HomeShown)) { $home = $sw.Elapsed.TotalSeconds; break }
+    if ($wake -and (HomeShown)) { $homeAt = $sw.Elapsed.TotalSeconds; break }
     Start-Sleep -Milliseconds 300
 }
 if ($wake) { Write-Host ("  Οθόνη αναμμένη σε:          {0,5:N1} δευτ." -f $wake) -ForegroundColor Green } else { Write-Host "  Η οθόνη δεν άναψε σε 30''." -ForegroundColor Red }
-if ($home) { Write-Host ("  Αρχική Car Multimedia σε:   {0,5:N1} δευτ." -f $home) -ForegroundColor Green }
+if ($homeAt) { Write-Host ("  Αρχική Car Multimedia σε:   {0,5:N1} δευτ." -f $homeAt) -ForegroundColor Green }
 Start-Sleep -Seconds 5
 Write-Host ("  Wi-Fi μετά: " + (A @("shell", "settings get global wifi_on")) + ", Bluetooth μετά: " + (A @("shell", "settings get global bluetooth_on")))
 $rec = A @("shell", "dumpsys activity services $PKG/.DashcamService | grep -c ServiceRecord")
