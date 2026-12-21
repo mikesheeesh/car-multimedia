@@ -172,3 +172,11 @@ ViPER, κατάσταση (2026-11-28): το module είναι ενεργό κα
 Ο χρήστης παρατήρησε «zoom in/zoom out» όταν η κάμερα κοιτάζει κάτι κοντινό: είναι η αυτόματη εστίαση που ψάχνει, και κάνει το ίδιο και στην κανονική κάμερα. Για το dashcam, εγκρίθηκε σταθερή εστίαση στο άπειρο.
 - [x] `DashcamService.applyFocus()`: Camera2 interop, `CONTROL_AF_MODE_OFF` και `LENS_FOCUS_DISTANCE=0` αν `LENS_INFO_MINIMUM_FOCUS_DISTANCE>0`, αλλιώς `CONTINUOUS_VIDEO`. Ρύθμιση `dc_fixed_focus` (προεπιλογή: ενεργό).
 - [x] Build #6 (APK 1.0.6) ✔ → εγκατάσταση στο Redmi μέσω laptop (root `pm install`) ✔ → logcat: `focus: fixed-infinity (minFocus=10.0, afModes=[1, 0, 2, 3, 4])` ✔ → ο χρήστης επιβεβαίωσε «όλα οκ» (2026-12-21)
+
+---
+
+## Νέο: Magic Earth ως εφαρμογή πλοήγησης (2026-12-21)
+
+- [x] `Navigation.kt`: το `com.generalmagic.magicearth` μπαίνει πρώτο στη σειρά «Αυτόματα». Επιλογή στο `nav_app`, και `<queries>` στο manifest.
+- [ ] Build APK 1.0.7 → εγκατάσταση στο Redmi
+- [ ] Εγκατάσταση Magic Earth στο Redmi (Play Store, από τον χρήστη) → δοκιμή του κουμπιού «Πλοήγηση»

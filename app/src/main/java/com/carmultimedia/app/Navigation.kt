@@ -6,7 +6,12 @@ import android.content.Intent
 import android.net.Uri
 
 object Navigation {
-    private val known = listOf("app.organicmaps", "com.waze", "com.google.android.apps.maps")
+    private val known = listOf(
+        "com.generalmagic.magicearth",
+        "app.organicmaps",
+        "com.waze",
+        "com.google.android.apps.maps",
+    )
 
     fun open(activity: Activity) {
         val pref = Prefs.navApp(activity)
@@ -19,7 +24,7 @@ object Navigation {
         try {
             activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0")))
         } catch (e: ActivityNotFoundException) {
-            activity.toast("Δεν βρέθηκε εφαρμογή πλοήγησης. Εγκατέστησε Organic Maps, Waze ή Google Maps.")
+            activity.toast("Δεν βρέθηκε εφαρμογή πλοήγησης. Εγκατέστησε Magic Earth, Organic Maps, Waze ή Google Maps.")
         }
     }
 }

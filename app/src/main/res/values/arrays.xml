@@ -63,12 +63,14 @@
 
     <string-array name="nav_entries">
         <item>Αυτόματα (ό,τι είναι εγκατεστημένο)</item>
+        <item>Magic Earth</item>
         <item>Organic Maps</item>
         <item>Waze</item>
         <item>Google Maps</item>
     </string-array>
     <string-array name="nav_values">
         <item>auto</item>
+        <item>com.generalmagic.magicearth</item>
         <item>app.organicmaps</item>
         <item>com.waze</item>
         <item>com.google.android.apps.maps</item>
