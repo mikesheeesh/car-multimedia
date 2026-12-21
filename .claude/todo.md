@@ -171,4 +171,4 @@ ViPER, κατάσταση (2026-11-28): το module είναι ενεργό κα
 
 Ο χρήστης παρατήρησε «zoom in/zoom out» όταν η κάμερα κοιτάζει κάτι κοντινό: είναι η αυτόματη εστίαση που ψάχνει, και κάνει το ίδιο και στην κανονική κάμερα. Για το dashcam, εγκρίθηκε σταθερή εστίαση στο άπειρο.
 - [x] `DashcamService.applyFocus()`: Camera2 interop, `CONTROL_AF_MODE_OFF` και `LENS_FOCUS_DISTANCE=0` αν `LENS_INFO_MINIMUM_FOCUS_DISTANCE>0`, αλλιώς `CONTINUOUS_VIDEO`. Ρύθμιση `dc_fixed_focus` (προεπιλογή: ενεργό).
-- [ ] Build (APK 1.0.6) → εγκατάσταση στο Redmi μέσω laptop → έλεγχος στο logcat («focus: fixed-infinity») → οπτικός έλεγχος από τον χρήστη
+- [x] Build #6 (APK 1.0.6) ✔ → εγκατάσταση στο Redmi μέσω laptop (root `pm install`) ✔ → logcat: `focus: fixed-infinity (minFocus=10.0, afModes=[1, 0, 2, 3, 4])` ✔ → ο χρήστης επιβεβαίωσε «όλα οκ» (2026-12-21)
