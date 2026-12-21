@@ -12,6 +12,8 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.Typeface
+import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CaptureRequest
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Build
@@ -22,6 +24,12 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import android.view.Surface
+import androidx.annotation.OptIn
+import androidx.camera.camera2.interop.Camera2CameraControl
+import androidx.camera.camera2.interop.Camera2CameraInfo
+import androidx.camera.camera2.interop.CaptureRequestOptions
+import androidx.camera.camera2.interop.ExperimentalCamera2Interop
+import androidx.camera.core.Camera
 import androidx.camera.core.CameraEffect
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.Preview
@@ -225,7 +233,8 @@ class DashcamService : LifecycleService() {
             pv.setSurfaceProvider(surfaceProvider)
             val group = UseCaseGroup.Builder().addUseCase(pv).addUseCase(vc)
             if (withOverlay) createOverlayEffect()?.let { group.addEffect(it) }
-            provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, group.build())
+            val camera = provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, group.build())
+            applyFocus(camera)
             preview = pv
             videoCapture = vc
             true
@@ -233,6 +242,39 @@ class DashcamService : LifecycleService() {
             Log.e(TAG, "bind failed (overlay=$withOverlay)", e)
             releaseOverlay()
             false
+        }
+    }
+
+    /**
+     * Εστίαση για dashcam: σταθερή στο άπειρο (χωρίς «ανάσες» της αυτόματης εστίασης με τους
+     * κραδασμούς ή όταν μπαίνει κάτι κοντινό στο κάδρο). Αν ο φακός δεν δέχεται χειροκίνητη
+     * εστίαση, ή αν το έχει κλείσει ο χρήστης, χρησιμοποιείται η ομαλή αυτόματη εστίαση βίντεο.
+     */
+    @OptIn(ExperimentalCamera2Interop::class)
+    private fun applyFocus(camera: Camera) {
+        try {
+            val info = Camera2CameraInfo.from(camera.cameraInfo)
+            val minFocus = info.getCameraCharacteristic(CameraCharacteristics.LENS_INFO_MINIMUM_FOCUS_DISTANCE) ?: 0f
+            val afModes = info.getCameraCharacteristic(CameraCharacteristics.CONTROL_AF_AVAILABLE_MODES) ?: IntArray(0)
+            val options = CaptureRequestOptions.Builder()
+            val mode: String
+            if (Prefs.fixedFocus(this) && minFocus > 0f) {
+                options.setCaptureRequestOption(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_OFF)
+                options.setCaptureRequestOption(CaptureRequest.LENS_FOCUS_DISTANCE, 0f) // 0 = άπειρο
+                mode = "fixed-infinity"
+            } else if (afModes.contains(CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_VIDEO)) {
+                options.setCaptureRequestOption(
+                    CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_VIDEO
+                )
+                mode = "continuous-video"
+            } else {
+                Log.i(TAG, "focus: unchanged (minFocus=$minFocus, afModes=${afModes.toList()})")
+                return
+            }
+            Camera2CameraControl.from(camera.cameraControl).setCaptureRequestOptions(options.build())
+            Log.i(TAG, "focus: $mode (minFocus=$minFocus, afModes=${afModes.toList()})")
+        } catch (e: Exception) {
+            Log.w(TAG, "focus setup failed", e)
         }
     }
 

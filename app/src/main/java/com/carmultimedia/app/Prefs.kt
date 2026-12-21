@@ -15,6 +15,7 @@ object Prefs {
     fun useSdCard(c: Context) = sp(c).getBoolean("dc_sdcard", true)
     fun recordAudio(c: Context) = sp(c).getBoolean("dc_audio", false)
     fun overlay(c: Context) = sp(c).getBoolean("dc_overlay", true)
+    fun fixedFocus(c: Context) = sp(c).getBoolean("dc_fixed_focus", true)
     fun gSensorThreshold(c: Context) = str(c, "dc_gsensor", "2.5").toFloatOrNull() ?: 2.5f
 
     // Αυτόματη λειτουργία

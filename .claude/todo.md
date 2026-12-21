@@ -164,3 +164,11 @@ ViPER, κατάσταση (2026-11-28): το module είναι ενεργό κα
 - [x] Στον laptop (2026-12-20): `make_splash.py` → `splash_new.img` (SHA256 c35cb7b3…bf99), `dd` στο `splash` και επανάγνωση με ίδιο hash ✔. Module v2 εγκαταστάθηκε, το `/system/media/bootanimation.zip` είναι το δικό μας (27.478 bytes), και το BootAnimation τρέχει. Εκκίνηση 50,2 s / αρχική 52,9 s.
 - [x] Οπτική επιβεβαίωση από τον χρήστη: «όλα οκ» (2026-12-20)
 - Επαναφορά: `dd if=splash_orig.img of=/dev/block/bootdevice/by-name/splash`. Για το animation: αφαίρεση του module ή επιστροφή στο v1.
+
+---
+
+## Νέο: Dashcam: σταθερή εστίαση (2026-12-21)
+
+Ο χρήστης παρατήρησε «zoom in/zoom out» όταν η κάμερα κοιτάζει κάτι κοντινό: είναι η αυτόματη εστίαση που ψάχνει, και κάνει το ίδιο και στην κανονική κάμερα. Για το dashcam, εγκρίθηκε σταθερή εστίαση στο άπειρο.
+- [x] `DashcamService.applyFocus()`: Camera2 interop, `CONTROL_AF_MODE_OFF` και `LENS_FOCUS_DISTANCE=0` αν `LENS_INFO_MINIMUM_FOCUS_DISTANCE>0`, αλλιώς `CONTINUOUS_VIDEO`. Ρύθμιση `dc_fixed_focus` (προεπιλογή: ενεργό).
+- [ ] Build (APK 1.0.6) → εγκατάσταση στο Redmi μέσω laptop → έλεγχος στο logcat («focus: fixed-infinity») → οπτικός έλεγχος από τον χρήστη

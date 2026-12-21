@@ -39,6 +39,12 @@
             app:defaultValue="false"
             app:iconSpaceReserved="false" />
         <SwitchPreferenceCompat
+            app:key="dc_fixed_focus"
+            app:title="Σταθερή εστίαση (άπειρο)"
+            app:summary="Χωρίς «zoom in/out» της αυτόματης εστίασης. Ο δρόμος καθαρός, τα πολύ κοντινά θολά"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
             app:key="dc_overlay"
             app:title="Ημερομηνία, ώρα και ταχύτητα στο βίντεο"
             app:defaultValue="true"
