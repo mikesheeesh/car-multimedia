@@ -178,5 +178,5 @@ ViPER, κατάσταση (2026-11-28): το module είναι ενεργό κα
 ## Νέο: Magic Earth ως εφαρμογή πλοήγησης (2026-12-21)
 
 - [x] `Navigation.kt`: το `com.generalmagic.magicearth` μπαίνει πρώτο στη σειρά «Αυτόματα». Επιλογή στο `nav_app`, και `<queries>` στο manifest.
-- [ ] Build APK 1.0.7 → εγκατάσταση στο Redmi
-- [ ] Εγκατάσταση Magic Earth στο Redmi (Play Store, από τον χρήστη) → δοκιμή του κουμπιού «Πλοήγηση»
+- [x] Build #7 (APK 1.0.7) → εγκατάσταση στο Redmi ✔
+- [x] Εγκατάσταση Magic Earth στο Redmi (Play Store) → το κουμπί «Πλοήγηση» το ανοίγει. Ο χρήστης επιβεβαίωσε «όλα οκ» (2026-12-21)
